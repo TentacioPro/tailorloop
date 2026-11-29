@@ -61,6 +61,29 @@ export function measurementKey(token: string): string | undefined {
 export function garmentKey(token: string): string | undefined {
   return garmentIndex.get(token);
 }
+
+/** Words that announce a garment the list may not have: "garment sherwani", "dress nehru jacket". */
+export const GARMENT_WORDS = new Set(["garment", "dress", "item", "udai", "உடை"]);
+
+const titleCase = (s: string) => s.replace(/(^|[\s-])(\p{L})/gu, (_, a: string, b: string) => `${a === "-" ? " " : a}${b.toUpperCase()}`);
+
+/** Key for a garment spoken in words: known alias, or the words themselves joined by "-". */
+export function garmentKeyFor(words: string[]): string {
+  return garmentKey(words.join(" ")) ?? garmentKey(words[0]) ?? words.join("-");
+}
+
+/** Adds a garment the tailor used, so later orders recognise its words without "garment". */
+export function learnGarment(key: string): void {
+  if (!key || GARMENTS.some((g) => g.key === key)) return;
+  const phrase = key.split("-").join(" ");
+  GARMENTS.push({ key, label: titleCase(phrase), aliases: [phrase] });
+  garmentIndex.set(phrase, key);
+}
+
+/** Learns every garment found in saved orders. The list lives in the orders themselves, on the phone. */
+export function learnGarmentsFrom(orders: { garment: string }[]): void {
+  for (const o of orders) learnGarment(o.garment);
+}
 export function measureDef(key: string): MeasureDef | undefined {
   return MEASUREMENTS.find((m) => m.key === key);
 }
@@ -69,5 +92,5 @@ export function toInches(value: number, unit: "in" | "cm"): number {
 }
 
 export function garmentLabel(key: string): string {
-  return GARMENTS.find((g) => g.key === key)?.label ?? key;
+  return GARMENTS.find((g) => g.key === key)?.label ?? titleCase(key.split("-").join(" "));
 }

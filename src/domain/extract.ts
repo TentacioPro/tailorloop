@@ -4,7 +4,7 @@
  * An LLM pass can be added later for messy input, but its output must pass validateDraft().
  */
 import { parseDateTokens } from "./dates";
-import { FIT_WORDS, UNIT_WORDS, garmentKey, measureDef, measurementKey, toInches } from "./glossary";
+import { FIT_WORDS, GARMENT_WORDS, UNIT_WORDS, garmentKey, garmentKeyFor, measureDef, measurementKey, toInches } from "./glossary";
 import { findNumbers, tokenize, type NumSpan } from "./numbers";
 import type { DraftCard, Issue, Measurement } from "./types";
 
@@ -17,7 +17,7 @@ const NAME_STOP = new Set(["name", "customer", "per", "peru", "madam", "sir", "a
 function isKeyword(tok: string): boolean {
   return (
     !!garmentKey(tok) || !!measurementKey(tok) || TRIAL_WORDS.has(tok) || DELIVERY_WORDS.has(tok) ||
-    ADVANCE_WORDS.has(tok) || PHONE_WORDS.has(tok) || tok in UNIT_WORDS || FIT_WORDS.includes(tok)
+    GARMENT_WORDS.has(tok) || ADVANCE_WORDS.has(tok) || PHONE_WORDS.has(tok) || tok in UNIT_WORDS || FIT_WORDS.includes(tok)
   );
 }
 
@@ -86,14 +86,23 @@ export function extractOrder(text: string, ref: Date = new Date()): DraftCard {
     }
   }
 
-  // 4. Garment: first garment word.
-  for (let i = 0; i < tokens.length; i++) {
-    const g = garmentKey(tokens[i]);
-    if (g && !consumed[i]) {
-      card.garment = { value: g, spoken: tokens[i] };
-      consumed[i] = true;
-      break;
-    }
+  // 4. Garment. "garment <words>" names one the list may not have; the words are kept as said.
+  for (let i = 0; i < tokens.length && !card.garment; i++) {
+    if (!GARMENT_WORDS.has(tokens[i]) || consumed[i]) continue;
+    const words = garmentWordsAt(tokens, i + 1, consumed, numAt);
+    if (!words.length) continue;
+    card.garment = { value: garmentKeyFor(words), spoken: tokens.slice(i, i + 1 + words.length).join(" ") };
+    mark(i, i + 1 + words.length);
+  }
+  // Otherwise the first known garment word or two-word phrase (including ones learned from saved orders).
+  for (let i = 0; i < tokens.length && !card.garment; i++) {
+    if (consumed[i]) continue;
+    const pair = i + 1 < tokens.length && !consumed[i + 1] ? garmentKey(`${tokens[i]} ${tokens[i + 1]}`) : undefined;
+    const g = pair ?? garmentKey(tokens[i]);
+    if (!g) continue;
+    const n = pair ? 2 : 1;
+    card.garment = { value: g, spoken: tokens.slice(i, i + n).join(" ") };
+    mark(i, i + n);
   }
 
   // 5. Measurements: alias followed (or preceded) by a number, optional unit.
@@ -130,6 +139,10 @@ export function extractOrder(text: string, ref: Date = new Date()): DraftCard {
   if (nameTokens.length) {
     const name = nameTokens.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
     card.customerName = { value: name, spoken: nameTokens.join(" ") };
+    // "Kaveri anarkali chest 34": with no garment heard, the second word may be a garment the list lacks.
+    if (!card.garment && nameTokens.length === 2) {
+      issues.push({ kind: "name_unsure", field: "garment", message: `Is “${nameTokens[1]}” the garment? Say “garment ${nameTokens[1]}”, then “name ${name.split(" ")[0]}”.` });
+    }
   } else {
     issues.push({ kind: "name_unsure", field: "customerName", message: "No customer name heard" });
   }
@@ -148,6 +161,18 @@ export function extractOrder(text: string, ref: Date = new Date()): DraftCard {
 
   validateDraft(card);
   return card;
+}
+
+/** Up to two words after a garment word, stopping at numbers, keywords or used words. */
+export function garmentWordsAt(tokens: string[], from: number, consumed: boolean[] = [], numAt: Map<number, unknown> = new Map()): string[] {
+  const out: string[] = [];
+  for (let k = from; k < tokens.length && out.length < 2; k++) {
+    const t = tokens[k];
+    // Garment words stay part of the name ("pathani suit"); any other keyword ends it.
+    if (consumed[k] || numAt.has(k) || /\d/.test(t) || measurementKey(t) || (isKeyword(t) && !garmentKey(t))) break;
+    out.push(t);
+  }
+  return out;
 }
 
 function isHardKeyword(tok: string): boolean {

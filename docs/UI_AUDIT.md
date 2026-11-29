@@ -32,3 +32,10 @@ TailorLoop's three screens (home, review card, order page) were checked with eac
 - A real phone or tablet, a real touch gesture on hold-to-speak, landscape orientation.
 - Hallmark's render tier and taste's layout gate (tooling not available for an app page).
 - A screen reader pass.
+
+## Follow-up the same day: owner review
+
+- **Native form controls were unstyled** (select chevrons, a clipped “+ measurement” select). The audit above checked contrast, spacing and tap size but did not look at the controls themselves, and it should have. The review card no longer uses inputs or selects: values are tappable and start a correction (“sleeve ”), which is spoken or typed. The two remaining text boxes (command line, search) are fully styled.
+- **Garments not in the list** had no way in. Now “garment sherwani” keeps the words; saved orders teach the app the word.
+- **Tablet and desktop** were treated as a bigger phone. They are now data views: a table with trial and delivery columns, filter chips with today's counts, and on desktop a list beside a sticky detail pane. Capture stays one tap away under the list.
+

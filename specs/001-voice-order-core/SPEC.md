@@ -23,7 +23,8 @@ A tailor holds one button, speaks an order, checks a card that is read back in T
 ## Interfaces
 - `extractOrder(text: string, ref?: Date): DraftCard` — `src/domain/extract.ts`
 - `validateDraft(card) / isReady(card)` — completeness and range checks
-- `parsePatch(text, ref?): Patch | undefined`, `applyPatch(order, patch, kind, now?)` — `src/domain/corrections.ts`
+- `parsePatch(text, ref?): Patch | undefined`, `applyPatch(order, patch, kind, now?)` — `src/domain/corrections.ts`; patches cover measurements, dates, and (as text) `name …` and `garment …`
+- `learnGarment(key)`, `learnGarmentsFrom(orders)`, `garmentLabel(key)` — `src/domain/glossary.ts`. A garment not in the list is said as “garment sherwani”; the words are kept as the key. Once an order with it is saved, later orders recognise the word without “garment”. The learned list is derived from saved orders, so it lives on the phone and in backups.
 - `parseStage(text)`, `setStage(order, stage, spoken)`, `dayBrief(orders, ref)` — `src/domain/stages.ts`
 - `findNumbers(tokens)`, `tokenize(text)` — `src/domain/numbers.ts`; `parseDateTokens(tokens, ref)` — `src/domain/dates.ts`
 - API: `POST /api/stt` (audio/wav → `{ transcript }`), `POST /api/tts` (`{ text, pace }` → `{ audio }`), `GET /api/health` (`{ speech }`)
@@ -36,9 +37,11 @@ T1 confirm before save, T2 never invent, T3 one field per correction, T4 data on
 - Accepting a bare day number as a date without asking ("naalaikku" was heard as "4").
 - Applying a change to a copy of the order held by the UI (this wiped a trial change once).
 - Adding STT repairs from imagination; add them only from real transcripts.
+- Treating any unknown word as a garment. Only words after “garment/dress/item/udai” become one; an unknown second name word raises a question instead.
+- A form for the review card. Values change by voice or typed command; tapping a value starts that command.
 
 ## Acceptance tests
-- `npm test`: numbers, 23 sample orders, 8 corrections, one-field change with history, stages, day brief. **Met (38 passed).**
+- `npm test`: numbers, 23 sample orders, 8 corrections, one-field change with history, stages, day brief. **Met (46 passed, incl. 8 for new garments and name/garment corrections).**
 - `npm run eval`: 100% fields on fixtures, no invented measurements, no false date flags. **Met (261/261).**
 - `npx tsx scripts/roundtrip.ts`: Bulbul-voiced orders produce correct cards; only a genuinely misheard date is flagged. **Met (3/3).**
 - Browser: typed order → correct → save → trial change + stage change both kept; 0 console errors; 0 overflow at 390/768/1440. **Met.**

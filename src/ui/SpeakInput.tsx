@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Recorder } from "../audio/recorder";
 import { transcribe } from "../api";
 import { Icon } from "./Icon";
@@ -9,15 +9,25 @@ interface Props {
   speech: boolean;
   onText: (text: string) => void;
   big?: boolean;
+  /** Starts a typed command, e.g. "sleeve " after the tailor taps the sleeve value. `n` changes on every tap. */
+  prefill?: { text: string; n: number };
+  placeholder?: string;
 }
 
 /** Hold to speak (or tap to start/stop with keyboard), with a typed fallback that is always there. */
-export function SpeakInput({ label, hint, speech, onText, big }: Props) {
+export function SpeakInput({ label, hint, speech, onText, big, prefill, placeholder }: Props) {
   const rec = useRef<Recorder>();
   const [state, setState] = useState<"idle" | "recording" | "working">("idle");
   const [error, setError] = useState("");
   const [typed, setTyped] = useState("");
   const inputId = useId();
+  const box = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!prefill) return;
+    setTyped(prefill.text);
+    box.current?.focus();
+  }, [prefill]);
 
   async function begin() {
     if (state !== "idle") return;
@@ -74,7 +84,7 @@ export function SpeakInput({ label, hint, speech, onText, big }: Props) {
         onSubmit={(e) => { e.preventDefault(); if (typed.trim()) { onText(typed.trim()); setTyped(""); } }}
       >
         <label className="sr-only" htmlFor={inputId}>Type instead</label>
-        <input id={inputId} name="order-text" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" placeholder="Or type: Priya blouse chest 34 waist 30 trial Friday…" />
+        <input ref={box} id={inputId} name="order-text" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" placeholder={placeholder ?? "Or type it…"} enterKeyHint="done" />
         <button type="submit" className="ghost">Add</button>
       </form>
     </div>

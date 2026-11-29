@@ -7,7 +7,8 @@ Updated: `2026-11-29` · Repo: https://github.com/TentacioPro/tailorloop (public
 - **Built and working with typed input and Bulbul-voiced speech:**
   - hold-to-speak capture (AudioWorklet, 16 kHz WAV) → `/api/stt` → deterministic extractor → review card → save;
   - Tamil read-back; one-field corrections; trial changes kept as history; stages; "Inniki enna?" day brief; JSON backup;
-  - phone-first, with two-column tablet (≥768) and desktop (≥1100) layouts.
+  - garments not in the list by voice (“garment sherwani”), learned from saved orders; no form controls on the card;
+  - phone is capture-first; tablet and desktop are data views (table, filters, desktop list + detail).
 - **Evidence:**
   - 38 tests and eval 23/23 orders (261/261 fields);
   - 3 orders round-tripped Bulbul → Saaras → card correctly;

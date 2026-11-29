@@ -21,6 +21,7 @@ Legend: `[ ]` open, `[x]` done (`- [x] ~~task~~ (YYYY-MM-DD, agent)`), `[~]` wai
 - [x] ~~Markdown filesystem: AGENTS, CONTEXT, TODO, LOG, specs~~ (2026-11-29, claude)
 - [x] ~~Tablet and desktop layouts: two columns from 768 px (capture left, record right), drawn icons instead of emoji, hover/touch states, safe areas; Vercel web-interface-guidelines fixes~~ (2026-11-29, claude)
 - [x] ~~UI/UX audit with impeccable, hallmark, unslop, taste and Vercel guidelines; fixes for contrast, spacing scale, tap targets, discard confirm, copy (docs/UI_AUDIT.md)~~ (2026-11-29, claude)
+- [x] ~~Garments not in the list (“garment sherwani”, learned from saved orders); review card without form controls (tap a value to start a correction); tablet/desktop as data views (table, filters, desktop list + detail pane)~~ (2026-11-29, claude)
 - [~] Owner: hold the button and speak 3 orders at http://localhost:5181; note anything misheard
 - [~] Owner: paste the "See all rules" text (repo requirements, deck sections, video rules)
 - [x] ~~Pitch deck: 12 slides as a Slides artifact (https://claude.ai/artifact/CGA9aHksvK1z6jsqZ4MCDW), source in `docs/deck/`; previewed at 1920×1080, fonts loaded, nothing past the margins~~ (2026-11-29, claude)
