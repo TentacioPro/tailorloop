@@ -1,0 +1,13 @@
+{
+  "ref": "2026-11-29",
+  "cases": [
+    {"text": "sleeve 11 illa 12", "expect": {"field": "sleeve", "op": "set", "value": 12}},
+    {"text": "waist half inch loose", "expect": {"field": "waist", "op": "delta", "value": 0.5}},
+    {"text": "sleeve 1 inch short pannu", "expect": {"field": "sleeve", "op": "delta", "value": -1}},
+    {"text": "chest 35", "expect": {"field": "chest", "op": "set", "value": 35}},
+    {"text": "length rendu inch kammi", "expect": {"field": "length", "op": "delta", "value": -2}},
+    {"text": "hip arai inch tight", "expect": {"field": "hip", "op": "delta", "value": -0.5}},
+    {"text": "trial monday", "expect": {"field": "trialDate", "op": "date", "value": "2026-11-30"}},
+    {"text": "delivery 14th", "expect": {"field": "deliveryDate", "op": "date", "value": "2026-12-14"}}
+  ]
+}

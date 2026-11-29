@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+# private recordings and real customer orders never go in git
+recordings/
+private/
+tsconfig.tsbuildinfo
