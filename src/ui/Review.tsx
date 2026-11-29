@@ -7,6 +7,7 @@ import { draftReadback } from "../domain/readback";
 import type { DraftCard, Order } from "../domain/types";
 import { speak } from "../api";
 import { playBase64Wav } from "../audio/recorder";
+import { Icon } from "./Icon";
 import { SpeakInput } from "./SpeakInput";
 
 interface Props {
@@ -76,6 +77,8 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
         <h2 id="review-h">Check the order</h2>
         <span className="pill warn">Not saved</span>
       </div>
+      <div className="split review">
+      <div className="col col-a">
       <p className="heard"><span>Heard:</span> “{card.transcript}”</p>
 
       {card.issues.length > 0 && (
@@ -83,8 +86,9 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
           {card.issues.map((i, k) => <li key={k}>{i.message}</li>)}
         </ul>
       )}
+      </div>
 
-      <div className="card">
+      <div className="card col col-b">
         <div className="grid2">
           <label>Customer
             <input value={card.customerName?.value ?? ""} onChange={(e) => update({ ...card, customerName: { value: e.target.value, spoken: "typed" } })} />
@@ -127,9 +131,12 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
         </p>
       </div>
 
-      <div className="row gap">
-        {speech && <button type="button" className="secondary" onClick={() => void readBack()} disabled={reading}>{reading ? "Reading…" : "🔊 Read back in Tamil"}</button>}
-      </div>
+      <div className="col col-c">
+      {speech && (
+        <div className="row gap">
+          <button type="button" className="secondary with-icon" onClick={() => void readBack()} disabled={reading}><Icon name="speaker" />{reading ? "Reading…" : "Read back in Tamil"}</button>
+        </div>
+      )}
 
       <SpeakInput label="Hold to correct" hint='Say the field and the right number: "sleeve 11 illa 12"' speech={speech} onText={correct} />
       {notice && <p className="notice" role="status">{notice}</p>}
@@ -139,6 +146,8 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
         <button type="button" className="primary" onClick={save} disabled={!ready || saved}>{saved ? "Saving…" : "Save order"}</button>
       </div>
       {!ready && <p className="hint">Save unlocks once the garment and at least one measurement are there.</p>}
+      </div>
+      </div>
     </section>
   );
 }

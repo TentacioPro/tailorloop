@@ -19,6 +19,7 @@ Legend: `[ ]` open, `[x]` done (`- [x] ~~task~~ (YYYY-MM-DD, agent)`), `[~]` wai
 - [x] ~~Create public repo TentacioPro/tailorloop and push~~ (2026-11-29, claude)
 - [x] ~~Round 2 plan: submission checklist, demo script, deck outline~~ (2026-11-29, claude)
 - [x] ~~Markdown filesystem: AGENTS, CONTEXT, TODO, LOG, specs~~ (2026-11-29, claude)
+- [x] ~~Tablet and desktop layouts: two columns from 768 px (capture left, record right), drawn icons instead of emoji, hover/touch states, safe areas; Vercel web-interface-guidelines fixes~~ (2026-11-29, claude)
 - [~] Owner: hold the button and speak 3 orders at http://localhost:5181; note anything misheard
 - [~] Owner: paste the "See all rules" text (repo requirements, deck sections, video rules)
 - [x] ~~Pitch deck: 12 slides as a Slides artifact (https://claude.ai/artifact/CGA9aHksvK1z6jsqZ4MCDW), source in `docs/deck/`; previewed at 1920×1080, fonts loaded, nothing past the margins~~ (2026-11-29, claude)

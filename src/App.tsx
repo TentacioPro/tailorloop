@@ -9,6 +9,7 @@ import type { DraftCard, Order } from "./domain/types";
 import { allOrders, exportJson, saveOrder } from "./store/db";
 import { OrderView } from "./ui/OrderView";
 import { Review } from "./ui/Review";
+import { Icon } from "./ui/Icon";
 import { SpeakInput } from "./ui/SpeakInput";
 
 type View = { kind: "home" } | { kind: "review"; draft: DraftCard } | { kind: "order"; id: string };
@@ -58,18 +59,19 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <h1><span aria-hidden="true">✂</span> TailorLoop</h1>
+        <h1><span className="mark"><Icon name="scissors" /></span>TailorLoop</h1>
         <span className={`pill ${speech ? "ok" : ""}`}>{speech ? "Voice on" : "Typing mode"}</span>
       </header>
 
       <main>
         {saveError && <p className="error" role="alert">{saveError}</p>}
         {view.kind === "home" && (
-          <>
+          <div className="split home">
+           <div className="col col-a">
             <section className="panel" aria-labelledby="today-h">
               <div className="row between">
                 <h2 id="today-h">Today</h2>
-                {speech && <button type="button" className="ghost" onClick={() => void readBrief()}>🔊 Inniki enna?</button>}
+                {speech && <button type="button" className="ghost with-icon" onClick={() => void readBrief()}><Icon name="speaker" />Inniki enna?</button>}
               </div>
               <div className="today">
                 <div><b>{brief.trials.length}</b><span>Trials</span></div>
@@ -88,14 +90,15 @@ export default function App() {
                 onText={(t) => setView({ kind: "review", draft: extractOrder(t) })}
               />
             </section>
+           </div>
 
-            <section className="panel" aria-labelledby="orders-h">
+            <section className="panel col col-b" aria-labelledby="orders-h">
               <div className="row between">
                 <h2 id="orders-h">Orders <small>({orders.length})</small></h2>
                 <button type="button" className="ghost" onClick={() => void download()} disabled={!orders.length}>Backup</button>
               </div>
               <label className="sr-only" htmlFor="q">Search orders</label>
-              <input id="q" className="search" placeholder="Search by customer or garment" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <input id="q" className="search" type="search" autoComplete="off" placeholder="Search by customer or garment…" value={query} onChange={(e) => setQuery(e.target.value)} />
               {visible.length === 0 ? (
                 <p className="empty">{orders.length ? "No match." : "No orders yet. Say or type the first one above."}</p>
               ) : (
@@ -112,7 +115,7 @@ export default function App() {
                 </ul>
               )}
             </section>
-          </>
+          </div>
         )}
 
         {view.kind === "review" && (

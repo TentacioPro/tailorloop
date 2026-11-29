@@ -6,7 +6,8 @@ Updated: `2026-11-29` · Repo: https://github.com/TentacioPro/tailorloop (public
 - **Round 2 is open; build submission closes 30 Nov 2026.** Plan and demo script: [`docs/ROUND2_PLAN.md`](docs/ROUND2_PLAN.md). Deck: https://claude.ai/artifact/CGA9aHksvK1z6jsqZ4MCDW (source `docs/deck/`; placeholders for video link, live link, cost per order).
 - **Built and working with typed input and Bulbul-voiced speech:**
   - hold-to-speak capture (AudioWorklet, 16 kHz WAV) → `/api/stt` → deterministic extractor → review card → save;
-  - Tamil read-back; one-field corrections; trial changes kept as history; stages; "Inniki enna?" day brief; JSON backup.
+  - Tamil read-back; one-field corrections; trial changes kept as history; stages; "Inniki enna?" day brief; JSON backup;
+  - phone-first, with two-column tablet (≥768) and desktop (≥1100) layouts.
 - **Evidence:**
   - 38 tests and eval 23/23 orders (261/261 fields);
   - 3 orders round-tripped Bulbul → Saaras → card correctly;

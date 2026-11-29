@@ -72,7 +72,7 @@ export function SpeakInput({ label, hint, speech, onText, big }: Props) {
         onSubmit={(e) => { e.preventDefault(); if (typed.trim()) { onText(typed.trim()); setTyped(""); } }}
       >
         <label className="sr-only" htmlFor={`typed-${label}`}>Type instead</label>
-        <input id={`typed-${label}`} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Or type: Priya blouse chest 34 waist 30 trial Friday" />
+        <input id={`typed-${label}`} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" placeholder="Or type: Priya blouse chest 34 waist 30 trial Friday…" />
         <button type="submit" className="ghost">Add</button>
       </form>
     </div>

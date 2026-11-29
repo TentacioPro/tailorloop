@@ -35,8 +35,10 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--font); }
-.app { max-width: 640px; margin: 0 auto; padding: 0 16px 48px; }
-h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; }
+.app { max-width: 640px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+::selection { background: var(--chalk-soft); color: var(--ink); }
+input { caret-color: var(--indigo); }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
 h1 { font-size: 26px; margin: 0; }
 h2 { font-size: 21px; margin: 0 0 12px; }
 h3 { font-size: 15px; margin: 16px 0 8px; color: var(--muted); font-weight: 600; }
@@ -45,7 +47,11 @@ button, input, select { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 10px; }
-.top h1 span { color: var(--chalk); margin-right: 6px; }
+.top h1 { display: flex; align-items: center; gap: 8px; }
+.top .mark { display: inline-flex; color: var(--chalk); }
+.top .mark .icon { width: 24px; height: 24px; }
+.icon { flex: none; }
+.with-icon { display: inline-flex; align-items: center; gap: 8px; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 14px 0; }
 .row { display: flex; align-items: center; flex-wrap: wrap; }
 .between { justify-content: space-between; gap: 8px; }
@@ -56,7 +62,14 @@ button, input, select { font: inherit; color: inherit; }
 .pill.ok { border-color: var(--ok); color: var(--ok); }
 .pill.warn { border-color: var(--chalk); color: var(--chalk); background: var(--chalk-soft); }
 
-button { cursor: pointer; border-radius: 12px; border: 1px solid transparent; min-height: 44px; padding: 8px 16px; }
+button { cursor: pointer; border-radius: 12px; border: 1px solid transparent; min-height: 44px; padding: 8px 16px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 80ms ease-out; }
+button:active:not(:disabled) { transform: scale(0.98); }
+@media (hover: hover) {
+  .primary:hover:not(:disabled), .speak-btn:hover:not(:disabled):not(.recording) { background: color-mix(in oklch, var(--indigo) 88%, var(--ink)); }
+  .secondary:hover:not(:disabled) { background: color-mix(in oklch, var(--indigo-soft) 80%, var(--indigo)); }
+  .ghost:hover:not(:disabled), .orders button:hover { border-color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } button:active:not(:disabled) { transform: none; } }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); outline-offset: 2px; }
 .primary { background: var(--indigo); color: var(--card); font-weight: 600; }
@@ -100,7 +113,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .grid2 label, .measures label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
 .grid2 input, .grid2 select, .measures input, .measures select { min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 17px; }
 .measures { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
-.measures input { font: 600 20px var(--display); }
+.measures input { font: 600 20px var(--display); font-variant-numeric: tabular-nums; }
 .measures .bad input { border-color: var(--bad); color: var(--bad); }
 .measures i { font-style: normal; }
 .measures em { font-style: normal; font-size: 12px; }
@@ -113,7 +126,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .mlist { list-style: none; padding: 0; margin: 0; }
 .mlist li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .mname { min-width: 90px; color: var(--muted); }
-.mval { font: 600 20px var(--display); }
+.mval { font: 600 20px var(--display); font-variant-numeric: tabular-nums; }
 .hist { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
 .hist span { background: var(--chalk-soft); padding: 1px 8px; border-radius: 999px; }
 .history { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
@@ -125,4 +138,36 @@ summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 @media (max-width: 420px) {
   .grid2 { grid-template-columns: 1fr; }
   .panel { padding: 14px; }
+}
+
+/* Phone: one column in reading order. The order page's two panes dissolve so measurements sit above the mic. */
+.split { display: flex; flex-direction: column; }
+.order .pane { display: contents; }
+.o-head { order: 1; }
+.o-measure { order: 2; }
+.o-voice { order: 3; }
+.o-history { order: 4; }
+
+/* Tablet on the cutting table, and up: two columns, capture on the left, the record on the right. */
+@media (min-width: 768px) {
+  .app { max-width: 1000px; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+  .home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .speak-btn.big { min-height: 104px; }
+  .review { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "a b" "c b"; grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; }
+  .review .col-a { grid-area: a; }
+  .review .col-b { grid-area: b; margin-top: 0; }
+  .review .col-c { grid-area: c; }
+  .order { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; align-items: start; }
+  .order .pane { display: flex; flex-direction: column; }
+  .order .o-measure { margin-top: 0; }
+}
+
+/* Shop desktop: wider record column; capture stays in reach while the list scrolls. */
+@media (min-width: 1100px) {
+  .app { max-width: 1200px; }
+  .home { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; }
+  .home .col-a { position: sticky; top: 0; }
+  .orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+  .orders button { margin-bottom: 0; height: 100%; }
+  .review, .order { column-gap: 32px; }
 }
