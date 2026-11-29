@@ -67,3 +67,7 @@ export function measureDef(key: string): MeasureDef | undefined {
 export function toInches(value: number, unit: "in" | "cm"): number {
   return unit === "cm" ? value / 2.54 : value;
 }
+
+export function garmentLabel(key: string): string {
+  return GARMENTS.find((g) => g.key === key)?.label ?? key;
+}

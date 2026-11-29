@@ -22,6 +22,7 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
   const [corrections, setCorrections] = useState<string[]>([]);
   const [reading, setReading] = useState(false);
   const [notice, setNotice] = useState("");
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
 
   const update = (next: DraftCard) => setCard(validateDraft({ ...next, issues: [...next.issues] }));
 
@@ -91,7 +92,7 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
       <div className="card col col-b">
         <div className="grid2">
           <label>Customer
-            <input value={card.customerName?.value ?? ""} onChange={(e) => update({ ...card, customerName: { value: e.target.value, spoken: "typed" } })} />
+            <input name="customer" autoComplete="off" value={card.customerName?.value ?? ""} onChange={(e) => update({ ...card, customerName: { value: e.target.value, spoken: "typed" } })} />
           </label>
           <label>Garment
             <select value={card.garment?.value ?? ""} onChange={(e) => update({ ...card, garment: e.target.value ? { value: e.target.value, spoken: "typed" } : undefined })}>
@@ -123,7 +124,7 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
           </label>
         </div>
 
-        {card.notes.length > 0 && <p className="notes"><b>Notes:</b> {card.notes.join(" · ")}</p>}
+        {card.notes.length > 0 && <p className="notes"><b>Notes:</b> {card.notes.join(", ")}</p>}
         <p className="dates">
           <span><b>Trial:</b> {card.trialDate ? formatDate(card.trialDate.value) : "—"}</span>
           <span><b>Delivery:</b> {card.deliveryDate ? formatDate(card.deliveryDate.value) : "—"}</span>
@@ -138,14 +139,23 @@ export function Review({ draft: initial, speech, onSave, onCancel }: Props) {
         </div>
       )}
 
-      <SpeakInput label="Hold to correct" hint='Say the field and the right number: "sleeve 11 illa 12"' speech={speech} onText={correct} />
+      <SpeakInput label="Hold to correct" hint="Say the field and the right number: “sleeve 11 illa 12”" speech={speech} onText={correct} />
       {notice && <p className="notice" role="status">{notice}</p>}
 
-      <div className="row gap end">
-        <button type="button" className="ghost" onClick={onCancel}>Discard</button>
-        <button type="button" className="primary" onClick={save} disabled={!ready || saved}>{saved ? "Saving…" : "Save order"}</button>
-      </div>
-      {!ready && <p className="hint">Save unlocks once the garment and at least one measurement are there.</p>}
+      {confirmDiscard ? (
+        <div className="confirm" role="group" aria-label="Discard this order?">
+          <p>Discard this order? Nothing has been saved.</p>
+          <button type="button" className="ghost" onClick={onCancel}>Discard</button>
+          {/* Focus lands on the safe choice so a stray Enter keeps the order. */}
+          <button type="button" className="secondary" autoFocus onClick={() => setConfirmDiscard(false)}>Keep it</button>
+        </div>
+      ) : (
+        <div className="row gap end">
+          <button type="button" className="ghost" onClick={() => (card.measurements.length || corrections.length ? setConfirmDiscard(true) : onCancel())}>Discard</button>
+          <button type="button" className="primary" onClick={save} disabled={!ready || saved}>{saved ? "Saving…" : "Save order"}</button>
+        </div>
+      )}
+      {!ready && <p className="hint">To save, fill in the garment and at least one measurement.</p>}
       </div>
       </div>
     </section>

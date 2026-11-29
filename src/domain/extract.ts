@@ -65,7 +65,7 @@ export function extractOrder(text: string, ref: Date = new Date()): DraftCard {
     }
     const field = { value: parsed.date, spoken: `${tokens[i]} ${parsed.text}` };
     if (!parsed.exact) {
-      issues.push({ kind: "date_check", field: isTrial ? "trialDate" : "deliveryDate", message: `Check the ${isTrial ? "trial" : "delivery"} date: heard only "${parsed.text}"` });
+      issues.push({ kind: "date_check", field: isTrial ? "trialDate" : "deliveryDate", message: `Check the ${isTrial ? "trial" : "delivery"} date: heard only “${parsed.text}”` });
     }
     if (isTrial) card.trialDate = field;
     else card.deliveryDate = field;

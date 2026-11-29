@@ -6,6 +6,7 @@ import { extractOrder } from "./domain/extract";
 import { briefText, orderSummary } from "./domain/readback";
 import { dayBrief } from "./domain/stages";
 import type { DraftCard, Order } from "./domain/types";
+import { garmentLabel } from "./domain/glossary";
 import { allOrders, exportJson, saveOrder } from "./store/db";
 import { OrderView } from "./ui/OrderView";
 import { Review } from "./ui/Review";
@@ -85,7 +86,7 @@ export default function App() {
               <SpeakInput
                 big
                 label="Hold to speak the order"
-                hint='Name, garment, measurements, trial and delivery: "Priya blouse chest 34 waist 30 sleeve 11 trial Friday delivery 12th"'
+                hint="Name, garment, measurements, trial and delivery: “Priya blouse chest 34 waist 30 sleeve 11 trial Friday delivery 12th”"
                 speech={speech}
                 onText={(t) => setView({ kind: "review", draft: extractOrder(t) })}
               />
@@ -106,7 +107,7 @@ export default function App() {
                   {visible.map((o) => (
                     <li key={o.id}>
                       <button type="button" onClick={() => setView({ kind: "order", id: o.id })}>
-                        <span className="who">{orderSummary(o)}</span>
+                        <span className="who">{o.customerName} <span>{garmentLabel(o.garment)}</span></span>
                         <span className={`stage s-${o.stage}`}>{o.stage}</span>
                         <span className="when">{o.deliveryDate ? `Due ${formatDate(o.deliveryDate)}` : ""}</span>
                       </button>

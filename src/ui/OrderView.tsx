@@ -57,7 +57,7 @@ export function OrderView({ order, speech, onUpdate, onBack }: Props) {
           );
         })}
       </ul>
-      {order.notes.length > 0 && <p className="notes"><b>Notes:</b> {order.notes.join(" · ")}</p>}
+      {order.notes.length > 0 && <p className="notes"><b>Notes:</b> {order.notes.join(", ")}</p>}
     </div>
   );
 
@@ -67,7 +67,7 @@ export function OrderView({ order, speech, onUpdate, onBack }: Props) {
       <div className="split order">
         <div className="pane">
           <div className="o-head">
-            <h2 id="order-h">{order.customerName} · {g}</h2>
+            <h2 id="order-h">{order.customerName} <span className="garment">{g}</span></h2>
             <p className="dates">
               <span><b>Trial:</b> {order.trialDate ? formatDate(order.trialDate) : "—"}</span>
               <span><b>Delivery:</b> {order.deliveryDate ? formatDate(order.deliveryDate) : "—"}</span>
@@ -85,7 +85,7 @@ export function OrderView({ order, speech, onUpdate, onBack }: Props) {
             )}
           </div>
           <div className="o-voice">
-            <SpeakInput label="Hold to add a change" hint='"waist half inch loose", "sleeve 1 inch short", "delivery 14th", "ready"' speech={speech} onText={voice} />
+            <SpeakInput label="Hold to add a change" hint="“waist half inch loose”, “sleeve 1 inch short”, “delivery 14th”, “ready”" speech={speech} onText={voice} />
             {notice && <p className="notice" role="status">{notice}</p>}
           </div>
         </div>

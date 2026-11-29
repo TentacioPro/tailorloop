@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Recorder } from "../audio/recorder";
 import { transcribe } from "../api";
+import { Icon } from "./Icon";
 
 interface Props {
   label: string;
@@ -16,6 +17,7 @@ export function SpeakInput({ label, hint, speech, onText, big }: Props) {
   const [state, setState] = useState<"idle" | "recording" | "working">("idle");
   const [error, setError] = useState("");
   const [typed, setTyped] = useState("");
+  const inputId = useId();
 
   async function begin() {
     if (state !== "idle") return;
@@ -61,7 +63,7 @@ export function SpeakInput({ label, hint, speech, onText, big }: Props) {
           onPointerCancel={() => void end()}
           onKeyDown={(e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); void (state === "recording" ? end() : begin()); } }}
         >
-          <span className="dot" aria-hidden="true" />
+          {state === "recording" ? <span className="dot" aria-hidden="true" /> : <Icon name="mic" />}
           {btnLabel}
         </button>
       )}
@@ -71,8 +73,8 @@ export function SpeakInput({ label, hint, speech, onText, big }: Props) {
         className="typed"
         onSubmit={(e) => { e.preventDefault(); if (typed.trim()) { onText(typed.trim()); setTyped(""); } }}
       >
-        <label className="sr-only" htmlFor={`typed-${label}`}>Type instead</label>
-        <input id={`typed-${label}`} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" placeholder="Or type: Priya blouse chest 34 waist 30 trial Friday…" />
+        <label className="sr-only" htmlFor={inputId}>Type instead</label>
+        <input id={inputId} name="order-text" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" placeholder="Or type: Priya blouse chest 34 waist 30 trial Friday…" />
         <button type="submit" className="ghost">Add</button>
       </form>
     </div>
