@@ -1,0 +1,13 @@
+<section id="learned" class="alt">
+<p class="eyebrow">What real speech-to-text taught us</p>
+<h2>We sent spoken orders through Sarvam and fixed what broke.</h2>
+<table>
+<tr><th style="width:32%">Spoken</th><th style="width:30%">Heard by speech-to-text</th><th style="width:38%">What the app now does</th></tr>
+<tr><td>muppathi naalu</td><td>34</td><td>Numbers arrive as digits: good for the parser</td></tr>
+<tr><td>trial vellikizhamai</td><td>trial வெள்ளிக்கிழமை</td><td>Reads Tamil-script weekdays, incl. the joining consonant</td></tr>
+<tr><td>Lakshmi ravikkai</td><td>Lakshmi Ravi கை</td><td>Joins the split back: blouse, not a name plus “sleeve”</td></tr>
+<tr><td>delivery naalaikku</td><td>delivery 4</td><td>Flags “check the date: heard only 4” instead of guessing</td></tr>
+</table>
+<p class="small">Method: Bulbul spoke the sample orders, Saaras transcribed the audio, the parser built cards. These three transcripts are now test fixtures.</p>
+<aside>This is the honest part of the story: real transcripts differ from typed text, and one mishearing (tomorrow heard as “4”) would silently set the wrong date. The rule is to flag, never guess.</aside>
+</section>

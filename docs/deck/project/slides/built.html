@@ -1,0 +1,23 @@
+<section id="built">
+<p class="eyebrow">What is built</p>
+<h2>A working app: speech in, a confirmed order out.</h2>
+<div class="pipe">
+<div class="box rise" style="--i:0"><h3>Hold to speak</h3><p>AudioWorklet capture, 16 kHz WAV</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="box rise" style="--i:1"><h3>Speech-to-text</h3><p>Sarvam Saaras v4, code-mix, via our server (key never in the browser)</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="box rise" style="--i:2"><h3>Order parser</h3><p>Rules, not an LLM: numbers, fractions, dates, local words, ranges</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="box rise" style="--i:3"><h3>Review + read-back</h3><p>Sarvam Bulbul Tamil voice; one-field corrections</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="box rise" style="--i:4"><h3>On the phone</h3><p>IndexedDB, history, stages, JSON backup</p></div>
+</div>
+<div class="cards c4">
+<div class="card"><h3>Confirm before save</h3></div>
+<div class="card"><h3>Never invent a value</h3></div>
+<div class="card"><h3>One field per change</h3></div>
+<div class="card"><h3>No audio kept</h3></div>
+</div>
+<p class="small">React + TypeScript · Node API locally, Vercel functions to deploy · public repo: github.com/TentacioPro/tailorloop</p>
+<aside>The parser is deterministic on purpose: every value traces to the words that produced it, which is what lets the app refuse to guess. An LLM could be added later only if its output passes the same checks.</aside>
+</section>

@@ -3,7 +3,7 @@
 Updated: `2026-11-29` · Repo: https://github.com/TentacioPro/tailorloop (public, `main`) · Stack: Vite + React + TypeScript SPA, Node API proxy (`server/`, local) and Vercel functions (`api/`, deploy), Sarvam Saaras v4 code-mix speech-to-text and Bulbul v3 Tamil TTS, IndexedDB
 
 ## Now
-- **Round 2 is open; build submission closes 30 Nov 2026.** Plan, demo script and deck outline: [`docs/ROUND2_PLAN.md`](docs/ROUND2_PLAN.md).
+- **Round 2 is open; build submission closes 30 Nov 2026.** Plan and demo script: [`docs/ROUND2_PLAN.md`](docs/ROUND2_PLAN.md). Deck: https://claude.ai/artifact/CGA9aHksvK1z6jsqZ4MCDW (source `docs/deck/`; placeholders for video link, live link, cost per order).
 - **Built and working with typed input and Bulbul-voiced speech:**
   - hold-to-speak capture (AudioWorklet, 16 kHz WAV) → `/api/stt` → deterministic extractor → review card → save;
   - Tamil read-back; one-field corrections; trial changes kept as history; stages; "Inniki enna?" day brief; JSON backup.

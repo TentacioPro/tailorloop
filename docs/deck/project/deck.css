@@ -1,0 +1,88 @@
+:root {
+  --paper: #F6F1E7;
+  --paper-2: #EDE5D4;
+  --ink: #1E2140;
+  --body: #4A4E6A;
+  --indigo: #3B3F8F;
+  --chalk: #A9471A;
+  --chalk-light: #F2A46E;
+  --line: #D9CFBB;
+  --display: 'Fraunces', Georgia, serif;
+  --text: 'Work Sans', 'Noto Sans Tamil', Arial, sans-serif;
+}
+
+body { font-family: var(--text); color: var(--ink); }
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.alt { background: var(--paper-2); }
+section.dark { background: var(--ink); color: var(--paper); }
+
+h1 { font-family: var(--display); font-size: 120px; font-weight: 600; line-height: 1.05; margin: 0; }
+h2 { font-family: var(--display); font-size: 72px; font-weight: 600; line-height: 1.1; margin: 0; }
+h3 { font-family: var(--text); font-size: 32px; font-weight: 600; line-height: 1.25; margin: 0; }
+p { font-size: 32px; line-height: 1.45; margin: 0; color: var(--body); }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--chalk); }
+.dark .eyebrow { color: var(--chalk-light); }
+.dark h1, .dark h2, .dark h3 { color: var(--paper); }
+.dark p { color: #D6D3E6; }
+.lead { font-size: 44px; line-height: 1.35; color: var(--body); }
+.dark .lead { color: #D6D3E6; }
+.ta { font-family: 'Noto Sans Tamil', var(--text); }
+.small { font-size: 24px; color: var(--body); }
+.dark .small { color: #B9B6CF; }
+.chalk { color: var(--chalk); }
+.dark .chalk { color: var(--chalk-light); }
+
+.spacer { flex: 1; }
+
+/* rows of cards */
+.cards { display: grid; gap: 32px; }
+.cards.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.card { background: #FBF8F1; border: 2px solid var(--line); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+.alt .card { background: var(--paper); }
+.dark .card { background: #2A2E55; border-color: #3C4170; }
+.card .num { font-family: var(--display); font-size: 96px; font-weight: 600; line-height: 1; color: var(--indigo); }
+.dark .card .num { color: var(--chalk-light); }
+.card .step { font-family: var(--display); font-size: 44px; font-weight: 600; color: var(--chalk); line-height: 1; }
+.card .body { font-size: 28px; line-height: 1.4; color: var(--body); }
+.dark .card .body { color: #D6D3E6; }
+
+/* order card mock */
+.order { background: #FBF8F1; border: 2px dashed var(--line); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 24px; }
+.order .row { display: flex; gap: 16px; flex-wrap: wrap; }
+.order .pill { font-size: 28px; padding: 10px 22px; border-radius: 999px; background: #E4E2F3; color: var(--indigo); font-weight: 600; }
+.order .pill.warn { background: #F6DCCB; color: var(--chalk); }
+.order .m { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.order .cell { background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+.order .k { font-size: 24px; color: var(--body); }
+.order .v { font-family: var(--display); font-size: 44px; font-weight: 600; color: var(--ink); }
+.said { font-size: 32px; line-height: 1.45; color: var(--ink); background: var(--paper-2); border-left: 8px solid var(--chalk); border-radius: 12px; padding: 28px 32px; }
+
+/* pipeline */
+.pipe { display: flex; align-items: stretch; gap: 0; }
+.pipe .box { flex: 1; background: #FBF8F1; border: 2px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.pipe .box h3 { font-size: 28px; }
+.pipe .box p { font-size: 24px; line-height: 1.35; }
+.pipe .arrow { width: 56px; display: flex; align-items: center; justify-content: center; }
+.pipe x-shape { width: 36px; height: 20px; background: var(--chalk); }
+
+table { font-size: 28px; color: var(--ink); width: 100%; }
+
+.big-stat { font-family: var(--display); font-size: 160px; font-weight: 600; line-height: 1; color: var(--chalk-light); }
+.source { font-size: 24px; color: var(--body); }
+.dark .source { color: #B9B6CF; }
+
+/* arrival motion: finished look is the plain rule */
+@keyframes rise { from { opacity: 0; transform: translate(0px, 24px); } }
+.rise { animation: rise 520ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }

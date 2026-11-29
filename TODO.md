@@ -21,7 +21,8 @@ Legend: `[ ]` open, `[x]` done (`- [x] ~~task~~ (YYYY-MM-DD, agent)`), `[~]` wai
 - [x] ~~Markdown filesystem: AGENTS, CONTEXT, TODO, LOG, specs~~ (2026-11-29, claude)
 - [~] Owner: hold the button and speak 3 orders at http://localhost:5181; note anything misheard
 - [~] Owner: paste the "See all rules" text (repo requirements, deck sections, video rules)
-- [ ] Pitch deck PDF from the outline, matched to the rules
+- [x] ~~Pitch deck: 12 slides as a Slides artifact (https://claude.ai/artifact/CGA9aHksvK1z6jsqZ4MCDW), source in `docs/deck/`; previewed at 1920×1080, fonts loaded, nothing past the margins~~ (2026-11-29, claude)
+- [~] Owner: fill deck placeholders ([YouTube link], [live link], [₹__ per order]), then export the PDF from the deck's Share menu; check against "See all rules"
 - [~] Owner: record the demo video (≤ 3 min, YouTube public or unlisted) from the script
 - [ ] Optional: deploy to Vercel (owner logs in; set `SARVAM_API_KEY` in project env); test on a phone over HTTPS
 - [~] Owner: submit repo, video, deck and live link on the portal before it closes

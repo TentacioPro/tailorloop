@@ -1,0 +1,14 @@
+<section id="fallbacks" class="alt">
+<p class="eyebrow">Dependencies and fallbacks</p>
+<h2>If something fails, the tailor can still take the order.</h2>
+<table>
+<tr><th style="width:28%">Depends on</th><th style="width:36%">If it fails</th><th style="width:36%">Fallback</th></tr>
+<tr><td>Sarvam speech-to-text</td><td>No transcript, or a mishearing</td><td>Type the same words; read-back and per-field correction</td></tr>
+<tr><td>Sarvam Tamil voice</td><td>No read-back audio</td><td>The card is on screen to read aloud</td></tr>
+<tr><td>Mobile network</td><td>No speech service</td><td>Typing works; orders are on the phone already</td></tr>
+<tr><td>The phone itself</td><td>Lost or reset phone</td><td>JSON backup the tailor can save or share</td></tr>
+<tr><td>Browser microphone</td><td>Needs HTTPS</td><td>Deploy on HTTPS (Vercel, Mumbai region)</td></tr>
+</table>
+<p class="small">Running cost per order: [₹__ per order, to measure in the pilot]. No customer data leaves the phone except the audio sent for transcription.</p>
+<aside>Cost per order isn’t measured yet; fill the placeholder only with a real figure from Sarvam usage during the pilot.</aside>
+</section>

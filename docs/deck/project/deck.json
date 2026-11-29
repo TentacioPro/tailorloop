@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-29T21:40:00+05:30" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "TailorLoop: speak the order, keep every change",
+  "order": ["cover", "problem", "who", "flow", "why-voice", "card", "built", "learned", "evidence", "fallbacks", "launch", "close"],
+  "sections": {
+    "s1": { "description": "The problem a neighbourhood tailor has with notebooks, and who has it.", "start": "cover" },
+    "s2": { "description": "The voice flow and why voice comes first.", "start": "flow" },
+    "s3": { "description": "What is built, what real speech taught us, and the evidence.", "start": "built" },
+    "s4": { "description": "Dependencies, fallbacks, launch plan and how we would know it worked.", "start": "fallbacks" }
+  },
+  "faces": {
+    "fraunces": { "family": "Fraunces", "href": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Work+Sans:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" },
+    "work-sans": { "family": "Work Sans", "href": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Work+Sans:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" },
+    "noto-sans-tamil": { "family": "Noto Sans Tamil", "href": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Work+Sans:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" }
+  },
+  "designSystems": []
+}
