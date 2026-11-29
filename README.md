@@ -43,5 +43,8 @@ npm run build
 
 ## Not done yet
 - Tested with real tailors and real speech.
-- Notes grouping is simple (fit words near a measurement attach to it).
+- Notes are kept as said ("konjam loose"); they aren't yet tied to a specific measurement.
 - Deploy (needs HTTPS for the microphone), demo video, Round 2 submission.
+
+## Project docs
+[AGENTS.md](AGENTS.md) (rules) · [CONTEXT.md](CONTEXT.md) (where things stand) · [TODO.md](TODO.md) · [LOG.md](LOG.md) · [specs](specs/INDEX.md) · [Round 2 plan](docs/ROUND2_PLAN.md)
